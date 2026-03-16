@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
 from posts.models import Comment, Post
+from posts.validators import BirthValidator, TitleValidator
 
 
 class PostSerializer(serializers.ModelSerializer):
@@ -17,6 +18,14 @@ class PostSerializer(serializers.ModelSerializer):
             "id",
             "author",
         )
+        validators = [TitleValidator("title")]
+
+    def validate(self, data):
+        author = self.context["request"].user
+        validator = BirthValidator()
+        validator(author)
+
+        return data
 
     def create(self, validated_data):
         validated_data["author"] = self.context["request"].user

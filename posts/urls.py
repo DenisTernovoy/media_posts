@@ -13,5 +13,8 @@ comment_router.register(r"", CommentViewSet, basename="comments")
 app_name = apps.PostsConfig.name
 
 urlpatterns = [
-    path("posts/<int:post_pk>/comments/", include(comment_router.urls), name="comments")
-] + router.urls
+    path("posts/", include(router.urls)),
+    path(
+        "posts/<int:post_pk>/comments/", include(comment_router.urls), name="comments"
+    ),
+]
