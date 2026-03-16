@@ -5,6 +5,8 @@ from users.validators import EmailValidator, PasswordValidator
 
 
 class CreateUserSerializer(serializers.ModelSerializer):
+    """Сериализатор для регистрации пользователя"""
+
     password = serializers.CharField(write_only=True)
 
     class Meta:
@@ -26,6 +28,8 @@ class CreateUserSerializer(serializers.ModelSerializer):
 
 
 class CustomUserRetrieveSerializer(serializers.ModelSerializer):
+    """Сериализатор для просмотра/изменения данных о пользователе"""
+
     class Meta:
         model = CustomUser
         fields = ("username", "email", "birth_date", "phone")

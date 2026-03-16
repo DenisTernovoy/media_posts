@@ -4,6 +4,7 @@ from rest_framework.exceptions import ValidationError
 
 
 class BirthValidator:
+    """Валидатор для проверки возраста пользователя"""
 
     def __call__(self, author):
         today = date.today()
@@ -18,6 +19,7 @@ class BirthValidator:
 
 
 class TitleValidator:
+    """Валидатор для проверки отсутствия запрещенных слов в заголовке поста"""
 
     FORBIDDEN_WORDS = ["ерунда", "глупость", "чепуха"]
 

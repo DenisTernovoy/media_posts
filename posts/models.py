@@ -4,6 +4,8 @@ from users.models import CustomUser
 
 
 class Post(models.Model):
+    """Модель поста"""
+
     title = models.CharField(max_length=200, verbose_name="Заголовок")
     content = models.TextField(verbose_name="Текст")
     image = models.ImageField(upload_to="images/", null=True, blank=True)
@@ -21,9 +23,12 @@ class Post(models.Model):
         verbose_name = "Пост"
         verbose_name_plural = "Посты"
         ordering = ["-created_at"]
+        unique_together = ["author", "title"]
 
 
 class Comment(models.Model):
+    """Модель комментария"""
+
     author = models.ForeignKey(
         CustomUser, on_delete=models.CASCADE, verbose_name="Автор"
     )

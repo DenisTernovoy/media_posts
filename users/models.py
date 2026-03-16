@@ -5,6 +5,8 @@ from django.db import models
 
 
 class CustomUser(AbstractUser):
+    """Кастомная модель пользователя"""
+
     username = models.CharField(max_length=30, unique=True, verbose_name="Логин")
     phone = models.CharField(max_length=20, null=True, blank=True, verbose_name="Номер")
     email = models.EmailField(verbose_name="Эл.почта")

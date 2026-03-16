@@ -9,6 +9,8 @@ from posts.serializers import CommentSerializer, PostSerializer
 
 
 class PostViewSet(ModelViewSet):
+    """Вьюсет для модели поста"""
+
     queryset = Post.objects.all()
     serializer_class = PostSerializer
 
@@ -30,6 +32,8 @@ class PostViewSet(ModelViewSet):
 
 
 class CommentViewSet(ModelViewSet):
+    """Вьюсет для модели комментария"""
+
     queryset = Comment.objects.all()
     serializer_class = CommentSerializer
 

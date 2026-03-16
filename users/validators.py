@@ -4,6 +4,8 @@ from rest_framework.validators import ValidationError
 
 
 class PasswordValidator:
+    """Валидатор для проверки пароля"""
+
     def __init__(self, password):
         self.password = password
 
@@ -17,6 +19,7 @@ class PasswordValidator:
 
 
 class EmailValidator:
+    """Валидатор для проверки почты"""
 
     def __init__(self, email):
         self.email = email
